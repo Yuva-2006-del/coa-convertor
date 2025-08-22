@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COA Converter</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; text-align: center; }
+    h1 { color: #333; }
+    select, input, button { margin: 8px; padding: 8px; font-size: 16px; }
+    .result { margin-top: 15px; font-weight: bold; color: #222; }
+    .box { background: white; padding: 20px; border-radius: 10px; width: 300px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+    <h1>COA Converter</h1>
+    <div class="box">
+        <input id="inputValue" type="text" placeholder="Enter number or text">
+        <br>
+        <select id="conversionType">
+            <option value="dec-bin">Decimal → Binary</option>
+            <option value="bin-dec">Binary → Decimal</option>
+            <option value="dec-oct">Decimal → Octal</option>
+            <option value="oct-dec">Octal → Decimal</option>
+            <option value="dec-hex">Decimal → Hex</option>
+            <option value="hex-dec">Hex → Decimal</option>
+            <option value="bin-gray">Binary → Gray</option>
+            <option value="gray-bin">Gray → Binary</option>
+            <option value="ascii-bin">ASCII → Binary</option>
+            <option value="bin-ascii">Binary → ASCII</option>
+        </select>
+        <br>
+        <button onclick="convert()">Convert</button>
+        <div class="result" id="output"></div>
+    </div>
+
+<script>
+function decimalToBinary(n){return (parseInt(n) >>> 0).toString(2);}
+function binaryToDecimal(b){return parseInt(b, 2);}
+function decimalToOctal(n){return (parseInt(n)).toString(8);}
+function octalToDecimal(o){return parseInt(o, 8);}
+function decimalToHex(n){return (parseInt(n)).toString(16).toUpperCase();}
+function hexToDecimal(h){return parseInt(h, 16);}
+function binaryToGray(b){b=b.toString();let g=b[0];for(let i=1;i<b.length;i++){g+= b[i-1]^b[i];}return g;}
+function grayToBinary(g){g=g.toString();let b=g[0];for(let i=1;i<g.length;i++){b+= b[i-1]^g[i];}return b;}
+function asciiToBinary(text){return text.split('').map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ');}
+function binaryToAscii(bin){return bin.match(/.{1,8}/g).map(b=>String.fromCharCode(parseInt(b,2))).join('');}
+
+function convert(){
+    let val=document.getElementById('inputValue').value.trim();
+    let type=document.getElementById('conversionType').value;
+    let out='';
+    try{
+        switch(type){
+            case 'dec-bin': out=decimalToBinary(val); break;
+            case 'bin-dec': out=binaryToDecimal(val); break;
+            case 'dec-oct': out=decimalToOctal(val); break;
+            case 'oct-dec': out=octalToDecimal(val); break;
+            case 'dec-hex': out=decimalToHex(val); break;
+            case 'hex-dec': out=hexToDecimal(val); break;
+            case 'bin-gray': out=binaryToGray(val); break;
+            case 'gray-bin': out=grayToBinary(val); break;
+            case 'ascii-bin': out=asciiToBinary(val); break;
+            case 'bin-ascii': out=binaryToAscii(val); break;
+            default: out='Invalid choice';
+        }
+    }catch(e){ out='Error: invalid input';}
+    document.getElementById('output').innerText="Result: "+out;
+}
+</script>
+</body>
+</html>
